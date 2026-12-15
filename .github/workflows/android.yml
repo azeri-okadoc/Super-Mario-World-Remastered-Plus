@@ -12,12 +12,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Check Godot Version & Templates
+      - name: Link Godot Templates & Keystore
         run: |
-          head -n 20 project.godot
-          godot --version
-          ls -la /root/.local/share/godot/export_templates/ || true
-          ls -la /root/.android/ || true
+          mkdir -p /github/home/.local/share
+          ln -sfn /root/.local/share/godot /github/home/.local/share/godot
+          ln -sfn /root/.android /github/home/.android
       - name: Import & Export Debug APK
         run: |
           mkdir -p build/android
