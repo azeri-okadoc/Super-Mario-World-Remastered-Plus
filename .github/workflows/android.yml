@@ -11,13 +11,13 @@ jobs:
       image: barichello/godot-ci:4.4.1
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Export Debug APK
         run: |
           mkdir -p build/android
           godot --headless --verbose --export-debug "Android" build/android/smw-remastered-plus.apk
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: smw-remastered-plus-apk
           path: build/android/smw-remastered-plus.apk
