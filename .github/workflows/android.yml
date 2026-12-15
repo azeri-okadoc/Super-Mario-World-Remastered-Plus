@@ -12,9 +12,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Export Debug APK
+      - name: Import Project & Export Debug APK
         run: |
           mkdir -p build/android
+          godot --headless --editor --quit || true
           godot --headless --verbose --export-debug "Android" build/android/smw-remastered-plus.apk
       - name: Upload APK
         uses: actions/upload-artifact@v5
